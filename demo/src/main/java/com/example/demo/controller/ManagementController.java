@@ -2,6 +2,7 @@ package com.example.demo.controller;
 
 import com.example.demo.model.ManagementModel;
 import com.example.demo.service.ManagementService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,7 +19,7 @@ public class ManagementController {
 
     // Create employee
     @PostMapping
-    public ManagementModel addEmployee(@RequestBody ManagementModel employee) {
+    public ManagementModel addEmployee(@Valid @RequestBody ManagementModel employee) {
         return service.addEmployee(employee);
     }
 
@@ -32,7 +33,7 @@ public class ManagementController {
     @PutMapping("/{id}")
     public ManagementModel updateEmployee(
             @PathVariable String id,
-            @RequestBody ManagementModel employee
+             @RequestBody ManagementModel employee
     ) {
         return service.updateEmployee(id, employee);
     }
